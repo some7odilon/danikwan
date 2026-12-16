@@ -17,12 +17,11 @@ import java.util.List;
 
 public class GlobalExceptionHandler {
 
-
+    // Erreurs liées aux ressources et aux règles métier.
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ApiError> notFound( ResourceNotFoundException ex, HttpServletRequest req) {
         return build(HttpStatus.NOT_FOUND, ex.getMessage(), req, List.of());
     }
-
 
      @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiError> business(BusinessException ex, HttpServletRequest req) {
@@ -30,6 +29,7 @@ public class GlobalExceptionHandler {
     }
     
 
+    
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> validation(MethodArgumentNotValidException ex, HttpServletRequest req) {
         List<String> details = ex.getBindingResult().getFieldErrors().stream()
@@ -38,11 +38,13 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, "Données invalides", req, details);
     }
 
+    
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiError> conflict(DataIntegrityViolationException ex, HttpServletRequest req) {
         log.warn("Violation d'intégrité : {}", ex.getMostSpecificCause().getMessage());
         return build(HttpStatus.CONFLICT, "Opération impossible : donnée en doublon ou encore utilisée", req, List.of());
     }
+
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> unexpected(Exception ex, HttpServletRequest req) {
@@ -50,6 +52,7 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur interne du serveur", req, List.of());
     }
 
+    // Construit le format d'erreur commun à toutes les réponses.
     private ResponseEntity<ApiError> build(HttpStatus status, String message,
                                            HttpServletRequest req, List<String> details) {
         ApiError body = new ApiError(Instant.now(), status.value(), status.getReasonPhrase(),
@@ -58,6 +61,7 @@ public class GlobalExceptionHandler {
     }
 
 
+    // Traduit les erreurs de sécurité en réponses JSON adaptées.
     @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
     public ResponseEntity<ApiError> authentification(
             org.springframework.security.core.AuthenticationException ex, HttpServletRequest req) {
