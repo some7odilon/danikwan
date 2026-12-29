@@ -42,7 +42,7 @@ CREATE TABLE utilisateur (
 
 CREATE INDEX idx_utilisateur_profil ON utilisateur(profil_id);
 
--- Les 7 profils natifs du cahier des charges
+
 INSERT INTO profil (code, libelle, native_profil) VALUES
     ('ROOT',       'Super administrateur',                 true),
     ('ADMIN_UTDA', 'Administrateur UTDA',                  true),
@@ -52,7 +52,7 @@ INSERT INTO profil (code, libelle, native_profil) VALUES
     ('RESP_SECT',  'Responsable de section',               true),
     ('RESP_CLUB',  'Responsable de club',                  true);
 
--- Privilèges de ce module (les autres modules ajouteront les leurs)
+
 INSERT INTO privilege (code, libelle) VALUES
     ('UTILISATEUR_LIRE',      'Consulter les utilisateurs'),
     ('UTILISATEUR_CREER',     'Créer un utilisateur'),
@@ -72,3 +72,4 @@ SELECT p.id, pr.id FROM profil p CROSS JOIN privilege pr WHERE p.code = 'ROOT';
 INSERT INTO profil_privilege (profil_id, privilege_id)
 SELECT p.id, pr.id FROM profil p, privilege pr
 WHERE p.code = 'ADMIN_UTDA' AND pr.code IN ('REFERENTIEL_LIRE', 'REFERENTIEL_GERER');
+

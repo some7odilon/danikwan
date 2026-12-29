@@ -11,6 +11,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Component
@@ -30,13 +31,28 @@ public class RootUserInitializer implements ApplicationRunner {
     @Value("${app.security.root.password:}")
     private String password;
 
+    @Value("${app.security.root.reset-password:false}")
+    private boolean resetPassword;
+
     @Override
+    @Transactional
     public void run(ApplicationArguments args) {
         if (password == null || password.isBlank()) {
             log.warn("ROOT_PASSWORD non défini : aucun utilisateur ROOT créé.");
             return;
         }
         if (utilisateurRepository.existsByUsername(username)) {
+            if (resetPassword) {
+                Utilisateur root = utilisateurRepository.findByUsername(username)
+                        .orElseThrow(() -> new IllegalStateException("Utilisateur ROOT introuvable"));
+                if (!"ROOT".equals(root.getProfil().getCode())) {
+                    throw new IllegalStateException(
+                            "Le compte configuré n'a pas le profil ROOT ; mot de passe non modifié.");
+                }
+                root.setPassword(passwordEncoder.encode(password));
+                utilisateurRepository.save(root);
+                log.info("Mot de passe ROOT réinitialisé pour le compte : {}", username);
+            }
             return;
         }
         Profil profilRoot = profilRepository.findByCode("ROOT")

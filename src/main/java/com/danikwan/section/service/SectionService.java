@@ -55,6 +55,24 @@ public class SectionService {
                 section.isEnExercice());
     }
 
+
+
+    @Transactional(readOnly = true)
+    public SectionResponse trouverParIntitule(String intitule) {
+        Section section = sectionRepository.findByIntituleIgnoreCase(intitule)
+                .orElseThrow(() -> new ResourceNotFoundException("Section", intitule));
+
+        return new SectionResponse(
+                section.getId(),
+                section.getIntitule(),
+                section.getDateCreation(),
+                section.getResponsable().getId(),
+                section.getRegion().getId(),
+                section.isEnExercice());
+    }
+
+        
+
     public SectionResponse creerSection(SectionRequest request) {
         if (sectionRepository.existsByIntituleIgnoreCase(request.intitule())) {
             throw new BusinessException("Une section portant cet intitulé existe déjà");

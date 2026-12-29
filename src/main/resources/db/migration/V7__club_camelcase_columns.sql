@@ -1,0 +1,9 @@
+ALTER TABLE club RENAME COLUMN date_ouverture TO "dateOuverture";
+ALTER TABLE club RENAME COLUMN code_ms TO "codeMS";
+ALTER TABLE club RENAME COLUMN nom_complet_ms TO "nomCompletMS";
+ALTER TABLE club RENAME COLUMN grade_ms TO "gradeMS";
+ALTER TABLE club RENAME COLUMN telephone_ms TO "telephoneMS";
+ALTER TABLE club RENAME COLUMN email_ms TO "emailMS";
+ALTER TABLE club RENAME COLUMN nom_complet_president TO "nomCompletPresident";
+ALTER TABLE club RENAME COLUMN telephone_president TO "telephonePresident";
+ALTER TABLE club RENAME COLUMN email_president TO "emailPresident";

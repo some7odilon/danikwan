@@ -38,12 +38,14 @@ public class SectionController {
         return sectionService.lister();
     }
 
+
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('SECTION_LIRE')")
     public SectionResponse trouverParId(@PathVariable UUID id) {
         return sectionService.trouverParId(id);
     }
 
+    
     @PostMapping
     @PreAuthorize("hasAuthority('SECTION_CREER')")
     @ResponseStatus(HttpStatus.CREATED)

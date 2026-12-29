@@ -16,9 +16,13 @@ import lombok.Setter;
 @Table(name = "region")
 public class Region extends BaseEntity {
 
-    @Column(nullable = false, unique = true, length = 100)
-    private String code;
+    @Column(nullable = false, unique = true)
+    private Integer code;
 
-    @Column(nullable = false, length = 100)
-    private String intitule;
+    @Column(nullable = false)
+    private String libelle;
+
+    @Column(nullable = false)
+    private String sigle;
+    
 }

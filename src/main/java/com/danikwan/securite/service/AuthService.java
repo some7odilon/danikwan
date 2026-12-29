@@ -49,3 +49,4 @@ public class AuthService {
             utilisateur.getUsername(), profil, privileges);
 }
 }
+

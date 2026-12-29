@@ -23,3 +23,4 @@ app:
       username: root
       email: root@danikwan.local
       password: ${ROOT_PASSWORD:}
+      reset-password: ${ROOT_PASSWORD_RESET:false}
