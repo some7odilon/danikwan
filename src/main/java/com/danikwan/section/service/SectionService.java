@@ -35,8 +35,8 @@ public class SectionService {
                         section.getId(),
                         section.getIntitule(),
                         section.getDateCreation(),
-                        section.getResponsable().getId(),
-                        section.getRegion().getId(),
+                        section.getResponsable() == null ? null : section.getResponsable().getId(),
+                        section.getRegion() == null ? null : section.getRegion().getId(),
                         section.isEnExercice()))
                 .toList();
     }
@@ -50,8 +50,8 @@ public class SectionService {
                 section.getId(),
                 section.getIntitule(),
                 section.getDateCreation(),
-                section.getResponsable().getId(),
-                section.getRegion().getId(),
+                section.getResponsable() == null ? null : section.getResponsable().getId(),
+                section.getRegion() == null ? null : section.getRegion().getId(),
                 section.isEnExercice());
     }
 
@@ -66,8 +66,8 @@ public class SectionService {
                 section.getId(),
                 section.getIntitule(),
                 section.getDateCreation(),
-                section.getResponsable().getId(),
-                section.getRegion().getId(),
+                section.getResponsable() == null ? null : section.getResponsable().getId(),
+                section.getRegion() == null ? null : section.getRegion().getId(),
                 section.isEnExercice());
     }
 
@@ -78,9 +78,9 @@ public class SectionService {
             throw new BusinessException("Une section portant cet intitulé existe déjà");
         }
 
-        Pratiquant responsable = pratiquantRepository.findById(request.responsableId())
+        Pratiquant responsable = request.responsableId() == null ? null : pratiquantRepository.findById(request.responsableId())
                 .orElseThrow(() -> new ResourceNotFoundException("Pratiquant", request.responsableId()));
-        Region region = regionRepository.findById(request.regionId())
+        Region region = request.regionId() == null ? null : regionRepository.findById(request.regionId())
                 .orElseThrow(() -> new ResourceNotFoundException("Region", request.regionId()));
 
         Section section = new Section();
@@ -96,8 +96,8 @@ public class SectionService {
                 savedSection.getId(),
                 savedSection.getIntitule(),
                 savedSection.getDateCreation(),
-                savedSection.getResponsable().getId(),
-                savedSection.getRegion().getId(),
+                savedSection.getResponsable() == null ? null : savedSection.getResponsable().getId(),
+                savedSection.getRegion() == null ? null : savedSection.getRegion().getId(),
                 savedSection.isEnExercice());
     }
 
@@ -111,9 +111,11 @@ public class SectionService {
             throw new BusinessException("Une section portant cet intitulé existe déjà");
         }
 
-        Pratiquant responsable = pratiquantRepository.findById(request.responsableId())
+        Pratiquant responsable = request.responsableId() == null ? section.getResponsable() : pratiquantRepository
+                .findById(request.responsableId())
                 .orElseThrow(() -> new ResourceNotFoundException("Pratiquant", request.responsableId()));
-        Region region = regionRepository.findById(request.regionId())
+        Region region = request.regionId() == null ? section.getRegion() : regionRepository
+                .findById(request.regionId())
                 .orElseThrow(() -> new ResourceNotFoundException("Region", request.regionId()));
 
         section.setIntitule(request.intitule().trim());
@@ -128,8 +130,8 @@ public class SectionService {
                 updatedSection.getId(),
                 updatedSection.getIntitule(),
                 updatedSection.getDateCreation(),
-                updatedSection.getResponsable().getId(),
-                updatedSection.getRegion().getId(),
+                updatedSection.getResponsable() == null ? null : updatedSection.getResponsable().getId(),
+                updatedSection.getRegion() == null ? null : updatedSection.getRegion().getId(),
                 updatedSection.isEnExercice());
     }
 

@@ -55,7 +55,7 @@ public class Pratiquant extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private StatutPratiquantEnum statut;
+    private StatutPratiquantEnum statut; 
 
     @Column(name = "\"avecHandicap\"", nullable = false)
     private boolean avecHandicap = false;
@@ -73,6 +73,10 @@ public class Pratiquant extends BaseEntity {
     private boolean exclu = false;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "club_id", nullable = false)
+    @JoinColumn(name = "club_id", nullable = true)
     private Club club;
+
+
 }
+
+

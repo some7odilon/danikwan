@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 public record SectionRequest(
         @NotBlank @Size(max = 100) String intitule,
         @NotNull LocalDate dateCreation,
-        @NotNull UUID responsableId,
-        @NotNull UUID regionId,
+        UUID responsableId,
+        UUID regionId,
         Boolean enExercice) {
 }

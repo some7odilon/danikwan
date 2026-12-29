@@ -2,6 +2,6 @@ package com.danikwan.common.enums;
 
 public enum StatutPratiquantEnum {
 
-    GRAND_MAITRE, MAITRE, ELEVE
+    ELEVE, MAITRE, GRAND_MAITRE
     
 }
